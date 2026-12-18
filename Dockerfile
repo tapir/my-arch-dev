@@ -52,6 +52,3 @@ RUN yay -S --noconfirm --answerdiff None --answerclean None \
     rm -rf /home/builder/.cache/yay
 
 USER root
-
-COPY pimux.bash /usr/local/share/pimux.bash
-RUN printf '\n. /usr/local/share/pimux.bash\n' >> /etc/bash.bashrc
