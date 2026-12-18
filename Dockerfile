@@ -23,7 +23,7 @@ FROM archlinux:latest
 
 RUN pacman -Syu --noconfirm && \
     pacman -S --noconfirm \
-        base-devel git github-cli \
+        base-devel git zellij \
         cppcheck clang mingw-w64 \
         go sqlc \
         nodejs npm \
@@ -31,7 +31,7 @@ RUN pacman -Syu --noconfirm && \
         nano curl wget rsync unzip wl-clipboard sqlite upx ffmpeg jq \
         vulkan-icd-loader vulkan-tools mesa-utils vulkan-radeon \
         wine ghidra valgrind libxtst ttf-dejavu \
-        aws-cli-v2 google-cloud-cli && \
+        aws-cli-v2 google-cloud-cli github-cli && \
     pacman -Scc --noconfirm && \
     rm -rf /var/cache/pacman/pkg/*
 
@@ -52,3 +52,6 @@ RUN yay -S --noconfirm --answerdiff None --answerclean None \
     rm -rf /home/builder/.cache/yay
 
 USER root
+
+COPY pimux.bash /usr/local/share/pimux.bash
+RUN printf '\n. /usr/local/share/pimux.bash\n' >> /etc/bash.bashrc
