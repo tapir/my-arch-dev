@@ -23,7 +23,7 @@ FROM archlinux:latest
 
 RUN pacman -Syu --noconfirm && \
     pacman -S --noconfirm \
-        base-devel git zellij \
+        base-devel git tmux \
         cppcheck clang mingw-w64 \
         go sqlc \
         nodejs npm \
@@ -52,3 +52,18 @@ RUN yay -S --noconfirm --answerdiff None --answerclean None \
     rm -rf /home/builder/.cache/yay
 
 USER root
+
+RUN cat >> /etc/bash.bashrc <<'EOF'
+
+alias pi='tmux new -- pi'
+# Skips the pi alias so the output stays on screen.
+alias piupdate='command pi update --extensions'
+EOF
+
+COPY <<'EOF' /etc/tmux.conf
+# Lets pi tell Shift+Enter from Enter.
+set -g extended-keys on
+set -g extended-keys-format csi-u
+# Gives each session its own shell's environment instead of the first one's.
+set -g update-environment "*"
+EOF
