@@ -47,7 +47,7 @@ RUN yay -S --noconfirm --answerdiff None --answerclean None \
         ttf-ms-fonts \
         codegraph-bin \
         pi-coding-agent-bin \
-        rtk-bin && \
+        rtk-bin \
         pi-bolt-avx2-bin && \
     yay -Scc --noconfirm && \
     rm -rf /home/builder/.cache/yay
