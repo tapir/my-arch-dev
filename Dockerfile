@@ -48,6 +48,7 @@ RUN yay -S --noconfirm --answerdiff None --answerclean None \
         codegraph-bin \
         pi-coding-agent-bin \
         rtk-bin && \
+        pi-bolt-avx2-bin && \
     yay -Scc --noconfirm && \
     rm -rf /home/builder/.cache/yay
 
@@ -55,7 +56,7 @@ USER root
 
 RUN cat >> /etc/bash.bashrc <<'EOF'
 
-alias pi='tmux new -- pi'
+alias pi='tmux new -- pi-bolt'
 # Skips the pi alias so the output stays on screen.
 alias piupdate='command pi update --extensions'
 EOF
