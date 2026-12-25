@@ -56,9 +56,12 @@ USER root
 
 RUN cat >> /etc/bash.bashrc <<'EOF'
 
+alias ts='tmux ls'
+alias tt='tmux attach -t'
+
 alias pi='tmux new -- pi-bolt'
 # Skips the pi alias so the output stays on screen.
-alias piupdate='command pi update --extensions'
+alias piupdate='command pi-bolt update --extensions'
 EOF
 
 COPY <<'EOF' /etc/tmux.conf
